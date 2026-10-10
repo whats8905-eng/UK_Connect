@@ -1,0 +1,2725 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UK Connect - Where World Meets Users</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class', // Enables toggleable dark mode via the 'dark' class on HTML
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            primary: '#6366F1',   // Soft Indigo
+                            secondary: '#38BDF8', // Soft Sky Blue / Dark Neon Cyan
+                            accent: '#FB7185',    // Soft Rose / Dark Neon Pink
+                            surface: '#F8FAFC',   // Slate 50
+                            darkSurface: '#0f172a', // Slate 900
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    animation: {
+                        'float-slow': 'float 6s ease-in-out infinite',
+                        'float-reverse': 'floatRev 7s ease-in-out infinite',
+                        'pulse-soft': 'pulseSoft 4s infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        },
+                        floatRev: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(8px)' },
+                        },
+                        pulseSoft: {
+                            '0%, 100%': { opacity: '0.4', transform: 'scale(1)' },
+                            '50%': { opacity: '0.7', transform: 'scale(1.02)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(99, 102, 241, 0.3);
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(99, 102, 241, 0.6);
+        }
+
+        /* LIGHT MODE: Frosted Glassmorphism */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 10px 40px -10px rgba(148, 163, 184, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 4px 20px -5px rgba(148, 163, 184, 0.08);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.9);
+            border-color: rgba(99, 102, 241, 0.3);
+            box-shadow: 0 12px 30px -10px rgba(99, 102, 241, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .glass-input {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(226, 232, 240, 1);
+            box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.02);
+            transition: all 0.2s ease;
+        }
+
+        .glass-input:focus {
+            background: #ffffff;
+            border-color: #6366F1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+            outline: none;
+        }
+
+        /* DARK MODE (NEON): Glowing Glassmorphism */
+        .dark .glass-panel {
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid rgba(99, 102, 241, 0.25);
+            box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.6), inset 0 0 15px rgba(99, 102, 241, 0.05);
+        }
+
+        .dark .glass-card {
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 20px -5px rgba(0, 0, 0, 0.5);
+        }
+
+        .dark .glass-card:hover {
+            background: rgba(30, 41, 59, 0.9);
+            border-color: rgba(56, 189, 248, 0.5);
+            box-shadow: 0 12px 30px -10px rgba(56, 189, 248, 0.2), inset 0 0 10px rgba(56, 189, 248, 0.1);
+        }
+
+        .dark .glass-input {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(71, 85, 105, 1);
+            color: #f8fafc;
+        }
+
+        .dark .glass-input:focus {
+            background: rgba(15, 23, 42, 1);
+            border-color: #38BDF8;
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15), 0 0 15px rgba(56, 189, 248, 0.1);
+        }
+
+        /* Gradients */
+        .text-gradient-soft {
+            background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 50%, #38BDF8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .dark .text-gradient-soft {
+            background: linear-gradient(135deg, #38BDF8 0%, #8B5CF6 50%, #FB7185 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .bg-gradient-soft {
+            background: linear-gradient(135deg, #6366F1, #38BDF8);
+        }
+/* =========================================================
+   MOBILE RESPONSIVE CHAT
+   ONLY applies below 768px
+   Desktop / laptop / tablet remain unchanged
+   ========================================================= */
+@media (max-width: 767px) {
+
+    /* Normal mobile header */
+    #siteHeader {
+        padding: 8px 12px !important;
+    }
+
+    #siteHeader .max-w-7xl {
+        min-height: 44px;
+    }
+
+    #siteHeader nav {
+        display: none !important;
+    }
+
+    #siteHeader .desktop-header-actions {
+        display: none !important;
+    }
+
+    #siteHeader .w-10 {
+        width: 34px !important;
+        height: 34px !important;
+    }
+
+    #siteHeader .text-xl {
+        font-size: 16px !important;
+    }
+
+
+    /* =========================
+       MOBILE CHAT PAGE
+       ========================= */
+
+    body.mobile-chat-page {
+        overflow: hidden !important;
+    }
+
+    body.mobile-chat-page main {
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: none !important;
+    }
+
+    body.mobile-chat-page #page-chat {
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+    }
+
+
+    /* Full chat window */
+    body.mobile-chat-page #page-chat .chat-shell {
+        width: 100% !important;
+        max-width: none !important;
+        height: 100svh !important;
+        min-height: 0 !important;
+        max-height: 100svh !important;
+
+        margin: 0 !important;
+
+        border-radius: 0 !important;
+        border: 0 !important;
+
+        box-shadow: none !important;
+
+        overflow: hidden !important;
+
+        display: flex !important;
+        flex-direction: column !important;
+    }
+
+
+    /* Main chat area */
+    body.mobile-chat-page #chatMainArea {
+        width: 100% !important;
+        height: 100% !important;
+        min-height: 0 !important;
+
+        flex: 1 1 0% !important;
+
+        display: flex !important;
+        flex-direction: column !important;
+
+        overflow: hidden !important;
+    }
+
+
+    /* Messages = scrollable area */
+    body.mobile-chat-page #chatMessages {
+        flex: 1 1 0% !important;
+        min-height: 0 !important;
+
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+
+        -webkit-overflow-scrolling: touch;
+
+        padding: 14px !important;
+    }
+
+
+    /* Input always stays at bottom */
+    body.mobile-chat-page .chat-input-area {
+        flex: 0 0 auto !important;
+        flex-shrink: 0 !important;
+
+        padding: 8px !important;
+        padding-bottom: calc(8px + env(safe-area-inset-bottom)) !important;
+    }
+
+
+    /* Chat header */
+    body.mobile-chat-page #chatMainArea > .chat-header {
+        flex: 0 0 auto !important;
+        padding: 10px 12px !important;
+    }
+
+    body.mobile-chat-page #chatHeaderAvatar {
+        width: 38px !important;
+        height: 38px !important;
+    }
+
+
+    /* Old chat sidebar not used on mobile */
+    body.mobile-chat-page #chatSidebar {
+        display: none !important;
+    }
+
+
+    /* Old chat backdrop not used on mobile */
+    body.mobile-chat-page #mobileChatBackdrop {
+        display: none !important;
+    }
+
+
+    /* Chat hamburger */
+    #mobileChatMenuBtn {
+        display: flex !important;
+    }
+
+
+    /* Global header hidden while chatting */
+    body.mobile-chat-page #siteHeader {
+        position: fixed !important;
+        top: 0;
+        left: 0;
+        right: 0;
+
+        z-index: 150;
+
+        transform: translateY(-110%);
+        transition: transform 0.3s ease;
+
+        pointer-events: none;
+    }
+
+    body.mobile-chat-page #siteHeader.mobile-header-visible {
+        transform: translateY(0);
+        pointer-events: auto;
+    }
+
+
+    /* Use chat hamburger instead of main hamburger */
+    body.mobile-chat-page #mobileMainMenuBtn {
+        display: none !important;
+    }
+}
+
+/* ==========================================
+   GLOBAL MOBILE MENU
+   ========================================== */
+
+#mobileMainMenu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+
+    width: min(82vw, 320px);
+
+    background: rgba(255,255,255,0.98);
+
+    backdrop-filter: blur(25px);
+
+    z-index: 200;
+
+    transform: translateX(-105%);
+    transition: transform 0.3s ease;
+
+    box-shadow: 20px 0 50px rgba(15,23,42,0.18);
+}
+
+.dark #mobileMainMenu {
+    background: rgba(15,23,42,0.98);
+}
+
+#mobileMainMenu.mobile-open {
+    transform: translateX(0);
+}
+
+
+#mobileMainBackdrop {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(15,23,42,0.35);
+
+    backdrop-filter: blur(3px);
+
+    z-index: 190;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition: opacity 0.25s ease;
+}
+
+#mobileMainBackdrop.mobile-open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+
+.mobile-menu-item {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 14px 15px;
+
+    border-radius: 14px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    color: #334155;
+
+    transition: all 0.2s ease;
+
+    text-align: left;
+}
+
+.mobile-menu-item:hover {
+    background: #f1f5f9;
+}
+
+.dark .mobile-menu-item {
+    color: #e2e8f0;
+}
+
+.dark .mobile-menu-item:hover {
+    background: #1e293b;
+}
+@media (max-width: 767px) {
+
+    body.mobile-chat-page #siteHeader {
+        position: fixed !important;
+        top: 0;
+        left: 0;
+        right: 0;
+
+        z-index: 150;
+
+        transform: translateY(-110%);
+        transition: transform 0.3s ease;
+
+        pointer-events: none;
+    }
+
+    body.mobile-chat-page #siteHeader.mobile-header-visible {
+        transform: translateY(0);
+        pointer-events: auto;
+    }
+
+    /* Hide the main hamburger while Chat is open.
+       Chat's hamburger is now the global hamburger. */
+    body.mobile-chat-page #mobileMainMenuBtn {
+        display: none !important;
+    }
+
+}
+@media (max-width: 767px) {
+
+    /* The old desktop-style chat sidebar is not used on mobile */
+    body.mobile-chat-page #chatSidebar {
+        display: none !important;
+    }
+
+}
+
+
+@media (max-width: 767px) {
+
+    #mobileMainMenuBtn {
+        display: flex !important;
+    }
+
+    #mobileMainMenu {
+        display: block;
+    }
+}
+
+@media (min-width: 768px) {
+
+    #mobileMainMenu,
+    #mobileMainBackdrop,
+    #mobileMainMenuBtn {
+        display: none !important;
+    }
+}
+
+
+/* Hamburger hidden by default */
+#mobileChatMenuBtn {
+    display: none;
+}
+    </style>
+</head>
+
+<body class="bg-brand-surface dark:bg-brand-darkSurface text-slate-800 dark:text-slate-200 font-sans min-h-screen overflow-x-hidden relative selection:bg-brand-primary selection:text-white transition-colors duration-500">
+
+    <canvas id="bgCanvas" class="fixed inset-0 pointer-events-none z-0 opacity-60"></canvas>
+    
+    <!-- Background Blobs -->
+    <div class="fixed top-[-10%] left-[-10%] w-[500px] h-[500px] bg-indigo-200/40 dark:bg-indigo-900/40 rounded-full blur-[120px] pointer-events-none z-0 animate-pulse-soft transition-colors duration-500"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-[600px] h-[600px] bg-sky-200/40 dark:bg-sky-900/30 rounded-full blur-[140px] pointer-events-none z-0 animate-pulse-soft transition-colors duration-500" style="animation-delay: 2s;"></div>
+    <div class="fixed top-[30%] right-[10%] w-[350px] h-[350px] bg-rose-200/30 dark:bg-fuchsia-900/20 rounded-full blur-[100px] pointer-events-none z-0 animate-float-slow transition-colors duration-500"></div>
+
+    <header id="siteHeader" class="sticky top-0 z-50 w-full px-4 lg:px-8 py-3 glass-panel border-b border-white dark:border-slate-800">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+
+    <!-- MOBILE MENU BUTTON -->
+    <button
+        id="mobileMainMenuBtn"
+        onclick="toggleMobileMainMenu(true)"
+        class="md:hidden w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-200 items-center justify-center"
+    >
+        <i class="fa-solid fa-bars"></i>
+    </button>
+            <!-- App Logo -->
+            <button onclick="navigateTo('hero')" class="flex items-center gap-3 group focus:outline-none">
+                <div class="w-10 h-10 rounded-xl bg-gradient-soft p-[1px] shadow-sm group-hover:scale-105 transition-transform">
+                    <div class="w-full h-full bg-white dark:bg-slate-900 rounded-[10px] flex items-center justify-center transition-colors">
+                        <i class="fa-solid font-bold text-transparent bg-clip-text bg-gradient-soft fa-bolt text-lg"></i>
+                    </div>
+                </div>
+                <div class="text-left">
+                    <span class="font-display font-extrabold text-xl tracking-tight text-slate-800 dark:text-white">UK Connect</span>
+                    <span class="block text-[10px] font-semibold tracking-widest text-slate-500 dark:text-slate-400 uppercase">Where World Meets</span>
+                </div>
+            </button>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden md:flex items-center gap-1 bg-slate-100/60 dark:bg-slate-800/60 p-1.5 rounded-full border border-slate-200/50 dark:border-slate-700/50 backdrop-blur-md transition-colors">
+                <button onclick="navigateTo('hero')" id="nav-hero" class="nav-btn px-5 py-2 rounded-full text-sm font-semibold transition-all flex items-center gap-2 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white">
+                    <i class="fa-solid fa-compass text-brand-primary"></i> Discover
+                </button>
+                <button onclick="navigateTo('search')" id="nav-search" class="nav-btn px-5 py-2 rounded-full text-sm font-semibold transition-all flex items-center gap-2 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white">
+                    <i class="fa-solid fa-magnifying-glass text-brand-secondary"></i> Find Handles
+                </button>
+                <button onclick="navigateTo('profile')" id="nav-profile" class="nav-btn px-5 py-2 rounded-full text-sm font-semibold transition-all flex items-center gap-2 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white">
+                    <i class="fa-solid fa-user text-brand-accent"></i> Profiles
+                </button>
+                <button onclick="navigateTo('chat')" id="nav-chat" class="nav-btn px-5 py-2 rounded-full text-sm font-semibold transition-all flex items-center gap-2 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white relative">
+                    <i class="fa-solid fa-comments text-indigo-400"></i> Live Vibes
+                    <span id="unreadBadge" class="w-2 h-2 rounded-full bg-brand-accent animate-ping absolute top-2 right-2"></span>
+                </button>
+                <button onclick="navigateTo('settings')" id="nav-settings" class="nav-btn px-5 py-2 rounded-full text-sm font-semibold transition-all flex items-center gap-2 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white">
+                    <i class="fa-solid fa-sliders text-emerald-400"></i> Settings
+                </button>
+            </nav>
+
+            <div class="flex items-center gap-3 desktop-header-actions">
+<div
+    id="currentHandleBadge"
+    class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-900/30 border border-indigo-100 dark:border-indigo-800/50 text-brand-primary dark:text-indigo-300 text-xs font-bold font-mono"
+>
+    
+    <span id="currentHandleText">@user</span>
+</div>
+                <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-100 dark:border-emerald-800/50 text-emerald-600 dark:text-emerald-400 text-xs font-semibold shadow-sm transition-colors">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span>2 Online</span>
+                </div>
+                <button onclick="navigateTo('search')" class="px-4 py-2 text-xs font-bold rounded-xl bg-brand-primary text-white shadow-md shadow-brand-primary/20 hover:bg-indigo-600 transition-all">
+                    Search Handle
+                </button>
+            </div>
+        </div>
+    </header>
+<!-- MOBILE GLOBAL MENU -->
+<div id="mobileMainBackdrop"></div>
+
+<div id="mobileMainMenu">
+
+    <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+
+        <div class="flex items-center gap-3">
+
+            <div class="w-9 h-9 rounded-xl bg-gradient-soft flex items-center justify-center text-white">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+
+            <div>
+                <h3 class="font-bold text-sm text-slate-800 dark:text-white">
+                    UK Connect
+                </h3>
+
+                <p class="text-[10px] text-slate-400">
+                    Where World Meets
+                </p>
+            </div>
+
+        </div>
+
+        <button
+            onclick="toggleMobileMainMenu(false)"
+            class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 flex items-center justify-center"
+        >
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+    </div>
+
+
+    <div class="p-3 space-y-2">
+
+        <button
+            onclick="mobileNavigate('hero')"
+            class="mobile-menu-item"
+        >
+            <i class="fa-solid fa-compass text-brand-primary"></i>
+            <span>Discover</span>
+        </button>
+
+
+        <button
+            onclick="mobileNavigate('search')"
+            class="mobile-menu-item"
+        >
+            <i class="fa-solid fa-magnifying-glass text-brand-secondary"></i>
+            <span>Find Handles</span>
+        </button>
+
+
+        <button
+            onclick="mobileNavigate('profile')"
+            class="mobile-menu-item"
+        >
+            <i class="fa-solid fa-user text-brand-accent"></i>
+            <span>Profiles</span>
+        </button>
+
+
+        <button
+            onclick="mobileNavigate('chat')"
+            class="mobile-menu-item"
+        >
+            <i class="fa-solid fa-comments text-indigo-400"></i>
+            <span>Live Vibes</span>
+        </button>
+
+
+        <button
+            onclick="mobileNavigate('settings')"
+            class="mobile-menu-item"
+        >
+            <i class="fa-solid fa-sliders text-emerald-400"></i>
+            <span>Settings</span>
+        </button>
+<!-- MOBILE CHAT MINI SECTION -->
+<div
+    id="mobileMiniMessagesSection"
+    class="hidden mt-4 pt-4 border-t border-slate-200 dark:border-slate-800"
+>
+
+    <div class="px-3 mb-2">
+        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+            Messages
+        </span>
+    </div>
+
+    <div id="mobileMiniMessagesList" class="space-y-2">
+    </div>
+
+</div>
+
+    </div>
+
+</div>
+
+    <!-- Global Toast Notification -->
+    <div id="toast" class="fixed top-20 right-5 z-50 transform translate-x-72 opacity-0 transition-all duration-300 pointer-events-none glass-panel px-4 py-3 rounded-2xl flex items-center gap-3 shadow-xl border-l-4 border-l-brand-primary">
+        <div id="toastIcon" class="w-8 h-8 rounded-full bg-indigo-50 dark:bg-slate-800 flex items-center justify-center text-brand-primary">
+            <i class="fa-solid fa-bell"></i>
+        </div>
+        <div>
+            <div id="toastTitle" class="text-xs font-bold text-slate-800 dark:text-white">Notification</div>
+            <div id="toastMsg" class="text-xs text-slate-500 dark:text-slate-400">Action performed successfully</div>
+        </div>
+    </div>
+
+    <!-- MAIN SPA CONTAINER -->
+<!-- HANDLE CREATION GATE -->
+<div
+    id="handleGate"
+    class="hidden fixed inset-0 z-[999] bg-slate-950/40 backdrop-blur-md flex items-center justify-center p-4"
+>
+    <div class="w-full max-w-md glass-panel rounded-[2rem] p-8 shadow-2xl text-center">
+
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-soft flex items-center justify-center text-white text-2xl mb-5">
+            <i class="fa-solid fa-at"></i>
+        </div>
+
+        <h2 class="text-2xl font-display font-extrabold text-slate-800 dark:text-white">
+            Welcome to UK Connect 👋
+        </h2>
+
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">
+            First, create your unique handle.
+        </p>
+
+        <p class="text-xs text-slate-400 mt-1">
+            Your handle must start with <b>@</b>
+        </p>
+
+        <div class="relative mt-6">
+            <input
+                id="handleInput"
+                type="text"
+                placeholder="@your_handle"
+                maxlength="25"
+                class="w-full glass-input text-base px-5 py-4 rounded-2xl font-mono"
+                oninput="validateHandleInput()"
+                onkeydown="if(event.key === 'Enter') saveHandle()"
+            >
+        </div>
+
+        <p
+            id="handleError"
+            class="text-xs text-rose-500 font-semibold mt-3 min-h-[18px]"
+        ></p>
+
+        <button
+            onclick="saveHandle()"
+            class="w-full mt-4 px-5 py-4 rounded-2xl bg-gradient-soft text-white font-bold text-sm shadow-lg hover:scale-[1.02] transition-all"
+        >
+            Create Handle
+        </button>
+
+    </div>
+</div>
+    <main class="relative z-10 max-w-7xl mx-auto px-4 lg:px-8 py-6 pb-28 md:pb-12">
+
+        <section id="page-hero" class="spa-page space-y-16 py-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 space-y-8 text-left relative z-20">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card text-xs font-semibold text-brand-primary dark:text-brand-secondary">
+                        <span class="px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-900/50 text-[10px] uppercase font-bold tracking-wider">NEW</span>
+                        <span>Gen-Z Social Experience Engine</span>
+                    </div>
+
+                    <h1 class="text-5xl sm:text-6xl lg:text-7xl font-display font-extrabold tracking-tight leading-[1.1] text-slate-800 dark:text-white">
+                        Where <span class="text-gradient-soft">World</span> Meets <br class="hidden sm:inline"/>Users & <span class="text-brand-secondary">Vibes</span>
+                    </h1>
+
+                    <p class="text-slate-600 dark:text-slate-400 text-base sm:text-lg max-w-2xl font-normal leading-relaxed">
+    Welcome,
+    <span id="heroCurrentHandle" class="text-brand-primary font-bold font-mono">@user</span>.
+    Discover people, search handles, and start conversations.
+</p>
+
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <button onclick="navigateTo('search')" class="px-8 py-4 rounded-2xl bg-brand-primary hover:bg-indigo-600 text-white font-bold text-sm tracking-wide shadow-xl shadow-indigo-200 dark:shadow-indigo-900/50 transition-transform hover:-translate-y-0.5 flex items-center gap-3">
+                            <i class="fa-solid fa-magnifying-glass"></i> Explore Users
+                        </button>
+                        <button onclick="navigateTo('chat')" class="px-8 py-4 rounded-2xl glass-card text-slate-700 dark:text-slate-200 font-bold text-sm hover:bg-white dark:hover:bg-slate-800 transition-all flex items-center gap-3">
+                            <i class="fa-solid fa-paper-plane text-brand-secondary"></i> Launch Chat
+                        </button>
+                    </div>
+
+                    <div class="pt-4 flex items-center gap-4 border-t border-slate-200 dark:border-slate-800">
+                        <div class="flex -space-x-3">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" class="w-10 h-10 rounded-full border-2 border-white dark:border-slate-800 shadow-sm object-cover" alt="Abhishek">
+                            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=150&q=80" class="w-10 h-10 rounded-full border-2 border-white dark:border-slate-800 shadow-sm object-cover" alt="Sakshi">
+                        </div>
+                        <div class="text-xs text-slate-500 dark:text-slate-400">
+                            <span class="text-slate-800 dark:text-white font-bold">More  Than  200 +  Verified  Handles  Available:</span>
+                            <!--<span class="text-brand-primary dark:text-indigo-400 font-mono ml-1">@abhishek</span> &amp; <span class="text-brand-accent dark:text-rose-400 font-mono">@sakshi</span>-->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 relative">
+                    <div class="relative w-full aspect-square max-w-[440px] mx-auto">
+                        <div class="absolute inset-0 bg-white/40 dark:bg-brand-primary/10 rounded-full blur-2xl animate-pulse-soft"></div>
+
+                        <!-- Card 1 -->
+                        <div class="absolute top-4 left-0 right-8 glass-panel p-5 rounded-3xl animate-float-slow z-20 border-l-4 border-l-brand-primary shadow-xl">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="w-8 h-8 rounded-full bg-indigo-50 dark:bg-slate-800 flex items-center justify-center text-brand-primary text-xs font-bold">
+                                    <i class="fa-solid fa-quote-left"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xs font-bold text-slate-800 dark:text-white">Daily Vibe Quote</h4>
+                                    <p class="text-[10px] text-slate-500 dark:text-slate-400">Live feed snapshot</p>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 italic font-medium leading-relaxed">"Connection isn't just sending messages, it's sharing frequency and real-time aesthetic energy."</p>
+                        </div>
+
+                        <!-- Card 2 -->
+                        <div class="absolute top-32 left-6 right-2 glass-panel p-5 rounded-3xl animate-float-reverse z-30 shadow-2xl">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="relative">
+                                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" class="w-12 h-12 rounded-xl object-cover border border-slate-100 dark:border-slate-700 shadow-sm" alt="Abhishek">
+                                        <span class="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-emerald-400 border-2 border-white dark:border-slate-800 rounded-full"></span>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-sm font-bold text-slate-800 dark:text-white flex items-center gap-1.5">
+                                            Abhishek Sharma
+                                            <i class="fa-solid fa-circle-check text-brand-secondary text-xs"></i>
+                                        </h3>
+                                        <p class="text-xs text-slate-500 dark:text-slate-400 font-mono">@abhishek</p>
+                                    </div>
+                                </div>
+                                <button onclick="quickSelectUser('abhishek')" class="px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-900/30 text-brand-primary dark:text-indigo-400 hover:bg-brand-primary hover:text-white transition-all text-xs font-semibold">
+                                    Chat
+                                </button>
+                            </div>
+                            <div class="mt-3 text-[11px] text-slate-600 dark:text-slate-300 bg-slate-50/80 dark:bg-slate-800/80 p-2 rounded-xl border border-slate-100 dark:border-slate-700">
+                                💬 "Full-stack wizard building next-gen web apps."
+                            </div>
+                        </div>
+
+                        <!-- Card 3 -->
+                        <div class="absolute bottom-6 left-2 right-12 glass-panel p-4 rounded-3xl animate-float-slow z-10 border-r-4 border-r-brand-accent shadow-lg">
+                            <div class="flex items-center gap-3">
+                                <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=150&q=80" class="w-10 h-10 rounded-full object-cover shadow-sm border border-slate-100 dark:border-slate-700" alt="Sakshi">
+                                <div class="flex-1">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-xs font-bold text-slate-800 dark:text-white">Sakshi Patel</span>
+                                        <span class="text-[10px] text-brand-accent font-semibold">⚡ Online</span>
+                                    </div>
+                                    <p class="text-[11px] text-slate-500 dark:text-slate-400">Designing UI Magic ✨</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-10 border-t border-slate-200 dark:border-slate-800">
+                <div class="text-center max-w-xl mx-auto mb-10 space-y-2">
+                    <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-800 dark:text-white">Engineered for Soft Connections</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Clean interface, dynamic query filtering, and smooth pleasing transitions.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="glass-card p-6 rounded-3xl space-y-3 relative overflow-hidden group">
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-slate-800 flex items-center justify-center text-brand-primary text-xl group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-800 dark:text-white">Instant Handle Filter</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Search through active user database in real-time. Smart detection for registered users with tailored empty state handling.</p>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-3xl space-y-3 relative overflow-hidden group">
+                        <div class="w-12 h-12 rounded-2xl bg-rose-50 dark:bg-slate-800 flex items-center justify-center text-brand-accent text-xl group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-comments"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-800 dark:text-white">Real-Time Vibe Chat</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Simulated instant messaging with auto-replies, dynamic typing indicators, quick reaction emojis, and soft media UI.</p>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-3xl space-y-3 relative overflow-hidden group">
+                        <div class="w-12 h-12 rounded-2xl bg-sky-50 dark:bg-slate-800 flex items-center justify-center text-brand-secondary text-xl group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-800 dark:text-white">Dynamic Aesthetics</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Crafted with blurred backdrop glassmorphism, ambient particles, elegant typography, and toggleable neon mode.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-search" class="spa-page hidden space-y-8 py-4">
+            <div class="max-w-3xl mx-auto text-center space-y-4">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-900/30 border border-sky-100 dark:border-sky-800 text-brand-secondary text-xs font-semibold transition-colors">
+                    <i class="fa-solid fa-users"></i> Handle Directory
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-display font-extrabold text-slate-800 dark:text-white">Find Your Connection</h2>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400"><span>
+    Searching as
+    <b id="searchCurrentHandle" class="text-brand-primary font-mono">@user</b>
+    • Type a handle below to discover profiles.
+</span></p>
+
+                <div class="relative max-w-xl mx-auto pt-2">
+                    <div class="relative flex items-center shadow-sm rounded-2xl">
+                        <i class="fa-solid fa-magnifying-glass absolute left-5 text-slate-400 text-lg"></i>
+                        <input type="text" id="searchInput" oninput="handleSearch()" placeholder="Search handle (e.g., @john_doe)..." class="w-full glass-input text-sm sm:text-base placeholder-slate-400 pl-14 pr-12 py-4 rounded-2xl focus:ring-2 focus:ring-brand-primary">
+                        <button onclick="clearSearch()" id="clearSearchBtn" class="hidden absolute right-4 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1 bg-white dark:bg-slate-800 rounded-full shadow-sm">
+                            <i class="fa-solid fa-xmark text-lg"></i>
+                        </button>
+                    </div>
+                    <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 px-2 mt-3">
+                        <span>Try searching: <button onclick="setSearch('abhishek')" class="text-brand-primary hover:underline font-mono">@username</button> <!-- or <button onclick="setSearch('sakshi')" class="text-brand-accent hover:underline font-mono">@sakshi</button>--></span>
+                        <span id="searchResultCount" class="font-semibold text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-800 px-2 py-0.5 rounded-md shadow-sm transition-colors">Showing 0 handles</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="searchResults" class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto pt-4"></div>
+
+            <div id="noUserFound" class="hidden max-w-md mx-auto text-center py-12 glass-panel rounded-3xl p-8 space-y-5 border-rose-100 dark:border-rose-900/50 shadow-xl">
+                <div class="w-20 h-20 mx-auto rounded-full bg-rose-50 dark:bg-rose-900/30 border border-rose-100 dark:border-rose-800 flex items-center justify-center text-rose-400 text-3xl animate-bounce shadow-sm">
+                    <i class="fa-solid fa-user-slash"></i>
+                </div>
+                <div class="space-y-2">
+                    <h3 class="text-xl font-bold text-slate-800 dark:text-white">No Matching Handle Found</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                        Currently, only two registered users exist in this network system: <span class="text-brand-primary font-mono font-bold">abhishek</span> and <span class="text-brand-accent font-mono font-bold">sakshi</span>.
+                    </p>
+                </div>
+                <div class="flex items-center justify-center gap-3 pt-2">
+                    <button onclick="setSearch('abhishek')" class="px-4 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-900/30 text-brand-primary border border-indigo-100 dark:border-indigo-800/50 text-xs font-bold hover:bg-brand-primary hover:text-white transition-all shadow-sm">
+                        Search @abhishek
+                    </button>
+                    <button onclick="setSearch('sakshi')" class="px-4 py-2 rounded-xl bg-rose-50 dark:bg-rose-900/30 text-brand-accent border border-rose-100 dark:border-rose-800/50 text-xs font-bold hover:bg-brand-accent hover:text-white transition-all shadow-sm">
+                        Search @sakshi
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-profile" class="spa-page hidden space-y-6 py-2">
+            <div class="flex justify-center items-center gap-3 mb-4">
+                <span class="text-xs text-slate-500 dark:text-slate-400 font-semibold">Select Profile:</span>
+                <button onclick="switchProfile('abhishek')" id="prof-btn-abhishek" class="px-4 py-2 rounded-xl text-xs font-bold transition-all glass-panel border-brand-primary/50 text-brand-primary shadow-sm">
+                    <i class="fa-solid fa-user mr-1"></i> Abhishek Sharma
+                </button>
+                <button onclick="switchProfile('sakshi')" id="prof-btn-sakshi" class="px-4 py-2 rounded-xl text-xs font-bold transition-all glass-card text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white">
+                    <i class="fa-solid fa-user mr-1"></i> Sakshi Patel
+                </button>
+            </div>
+
+            <div id="profileContainer" class="max-w-4xl mx-auto glass-panel rounded-[2rem] overflow-hidden shadow-2xl relative">
+                <div class="h-48 sm:h-64 w-full relative overflow-hidden bg-slate-100 dark:bg-slate-900">
+                    <img id="profileCover" src="" class="w-full h-full object-cover mix-blend-overlay opacity-80" alt="Cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-white/90 dark:from-slate-900/90 via-white/20 dark:via-slate-900/20 to-transparent"></div>
+                </div>
+
+                <div class="px-6 sm:px-8 pb-8 relative -mt-16 sm:-mt-20">
+                    <div class="flex flex-col sm:flex-row items-center sm:items-end justify-between gap-4 text-center sm:text-left">
+                        <div class="relative">
+                            <div class="w-28 h-28 sm:w-36 sm:h-36 rounded-[2rem] p-1.5 bg-white dark:bg-slate-800 shadow-xl shadow-slate-200/50 dark:shadow-black/50 transition-colors">
+                                <img id="profileAvatar" src="" class="w-full h-full rounded-2xl object-cover" alt="Avatar">
+                            </div>
+                            <span id="profileStatusDot" class="absolute bottom-3 right-3 w-5 h-5 bg-emerald-400 border-4 border-white dark:border-slate-800 rounded-full shadow-sm"></span>
+                        </div>
+
+                        <div class="flex items-center gap-3 pt-2">
+                            <button id="profileChatBtn" class="px-6 py-2.5 rounded-xl bg-brand-primary text-white text-xs font-bold shadow-lg shadow-indigo-200 dark:shadow-indigo-900/50 hover:scale-105 transition-all flex items-center gap-2">
+                                <i class="fa-solid fa-paper-plane"></i> Message
+                            </button>
+                            <button onclick="toggleFollow()" id="followBtn" class="px-5 py-2.5 rounded-xl glass-card text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-700 transition-all shadow-sm">
+                                <i class="fa-solid fa-plus"></i> Follow
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 space-y-2">
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+                            <h2 id="profileName" class="text-2xl sm:text-3xl font-display font-extrabold text-slate-800 dark:text-white">Loading...</h2>
+                            <span id="profileHandle" class="text-xs font-mono px-3 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-900/30 border border-indigo-100 dark:border-indigo-800/50 text-brand-primary font-semibold w-fit mx-auto sm:mx-0 shadow-sm transition-colors">@handle</span>
+                        </div>
+                        <div id="profileStatusText" class="text-xs text-brand-secondary font-semibold flex items-center justify-center sm:justify-start gap-1.5 bg-sky-50 dark:bg-sky-900/30 w-fit px-3 py-1 rounded-full transition-colors">
+                            <i class="fa-solid fa-bolt"></i> Vibing
+                        </div>
+                        <p id="profileBio" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed pt-2">User Bio goes here...</p>
+                    </div>
+
+                    <div id="profileVibes" class="flex flex-wrap gap-2 pt-5"></div>
+
+                    <div class="grid grid-cols-3 gap-4 mt-8 p-5 rounded-2xl bg-white/60 dark:bg-slate-800/60 border border-white dark:border-slate-700 shadow-sm text-center transition-colors">
+                        <div>
+                            <div id="statFollowers" class="text-lg sm:text-xl font-extrabold text-slate-800 dark:text-white">0</div>
+                            <div class="text-[10px] text-slate-500 dark:text-slate-400 uppercase tracking-wider font-bold mt-1">Followers</div>
+                        </div>
+                        <div>
+                            <div id="statFollowing" class="text-lg sm:text-xl font-extrabold text-slate-800 dark:text-white">0</div>
+                            <div class="text-[10px] text-slate-500 dark:text-slate-400 uppercase tracking-wider font-bold mt-1">Following</div>
+                        </div>
+                        <div>
+                            <div id="statVibeScore" class="text-lg sm:text-xl font-extrabold text-brand-primary dark:text-brand-secondary">98.4</div>
+                            <div class="text-[10px] text-slate-500 dark:text-slate-400 uppercase tracking-wider font-bold mt-1">Vibe Score</div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 space-y-4">
+                        <h3 class="text-sm font-bold text-slate-800 dark:text-white uppercase tracking-wider flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
+                            <i class="fa-solid fa-rss text-brand-primary"></i> Recent Activity Feed
+                        </h3>
+                        <div id="profilePostsContainer" class="space-y-4 pt-2"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-chat" class="spa-page hidden space-y-4 py-2">
+
+    <div class="chat-shell max-w-5xl mx-auto h-[78vh] glass-panel rounded-[2rem] overflow-hidden flex flex-col md:flex-row shadow-2xl">
+
+        <!-- =========================================
+             MOBILE SIDEBAR BACKDROP
+             ========================================= -->
+        <div id="mobileChatBackdrop"></div>
+
+
+        <!-- =========================================
+             CHAT SIDEBAR
+             Desktop = normal left sidebar
+             Mobile = slide-out drawer
+             ========================================= -->
+        <div
+            id="chatSidebar"
+            class="w-full md:w-80 shrink-0 border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-800 flex flex-col bg-slate-50/80 dark:bg-slate-900/80 transition-colors"
+        >
+
+            <!-- Sidebar Header -->
+            <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-white/50 dark:bg-slate-800/50 backdrop-blur-md">
+
+                <h3 class="text-sm font-bold text-slate-800 dark:text-white flex items-center gap-2">
+                    <i class="fa-solid fa-comments text-brand-primary"></i>
+                    Messages
+                </h3>
+
+                <div class="flex items-center gap-2">
+
+                    <!-- Desktop count -->
+                    <span
+                        id="chatCount"
+                        class="text-[10px] bg-indigo-100 dark:bg-indigo-900/50 text-brand-primary px-2.5 py-1 rounded-md font-mono font-bold shadow-sm"
+                    >
+                        0
+                    </span>
+
+                    <!-- Mobile close button -->
+                    <button
+                        onclick="toggleMobileChatSidebar(false)"
+                        class="md:hidden w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-white flex items-center justify-center"
+                    >
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+
+                </div>
+            </div>
+
+
+            <!-- User List -->
+            <div
+                id="chatUserList"
+                class="p-3 space-y-2 overflow-y-auto flex-1"
+            >
+
+                <!-- Empty state -->
+                <div id="chatEmptyState" class="text-center py-10 px-4">
+
+                    <div class="w-12 h-12 mx-auto rounded-2xl bg-indigo-50 dark:bg-slate-800 flex items-center justify-center text-brand-primary text-lg mb-3">
+                        <i class="fa-solid fa-message"></i>
+                    </div>
+
+                    <h4 class="text-sm font-bold text-slate-700 dark:text-white">
+                        No conversation yet
+                    </h4>
+
+                    <p class="text-[11px] text-slate-400 mt-1 leading-relaxed">
+                        Search for a username and start a conversation.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================================
+             RIGHT CHAT AREA
+             ========================================= -->
+        <div
+            id="chatMainArea"
+            class="flex-1 min-w-0 flex flex-col bg-white/40 dark:bg-slate-900/40 transition-colors"
+        >
+
+            <!-- CHAT HEADER -->
+            <div
+                class="chat-header p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-white/90 dark:bg-slate-800/90 backdrop-blur-md shadow-sm z-10 transition-colors"
+            >
+
+                <div class="flex items-center gap-3 min-w-0">
+
+                    <!-- MOBILE HAMBURGER -->
+                    <button
+                        id="mobileChatMenuBtn"
+                        onclick="toggleMobileMainMenu(true)"
+                        class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-200 items-center justify-center shrink-0"
+                    >
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+
+                    <!-- Avatar -->
+                    <div class="relative shrink-0">
+
+                        <img
+                            id="chatHeaderAvatar"
+                            src=""
+                            class="w-10 h-10 rounded-xl object-cover border border-slate-100 dark:border-slate-700 shadow-sm"
+                            alt="Active Chat"
+                        >
+
+                        <span class="absolute -bottom-1 -right-1 w-3 h-3 bg-emerald-400 border-2 border-white dark:border-slate-800 rounded-full"></span>
+
+                    </div>
+
+                    <!-- Name -->
+                    <div class="min-w-0">
+
+                        <h3
+                            id="chatHeaderName"
+                            class="text-xs sm:text-sm font-bold text-slate-800 dark:text-white truncate"
+                        >
+                            User Name
+                        </h3>
+
+                        <div class="flex items-center gap-2">
+
+                            <span
+                                id="chatHeaderHandle"
+                                class="text-[10px] font-mono text-brand-secondary"
+                            >
+                                @handle
+                            </span>
+
+                            <span class="text-[10px] text-emerald-500 font-semibold bg-emerald-50 dark:bg-emerald-900/30 px-1.5 rounded-sm">
+                                • Active Now
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Profile -->
+                <button
+                    onclick="viewActiveChatProfile()"
+                    class="p-2 rounded-xl bg-slate-50 dark:bg-slate-700 hover:bg-slate-100 dark:hover:bg-slate-600 text-slate-600 dark:text-slate-300 text-xs transition-all border border-slate-200 dark:border-slate-600 shadow-sm shrink-0"
+                >
+                    <i class="fa-solid fa-user"></i>
+                </button>
+
+            </div>
+
+
+            <!-- MESSAGES -->
+            <div
+                id="chatMessages"
+                class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 flex flex-col relative z-0"
+            ></div>
+
+
+            <!-- TYPING INDICATOR -->
+            <div
+                id="typingIndicator"
+                class="hidden px-6 py-2 bg-transparent text-[10px] text-slate-500 dark:text-slate-400 font-medium flex items-center gap-2"
+            >
+
+                <span
+                    id="typingName"
+                    class="font-bold text-brand-primary"
+                >
+                    User
+                </span>
+
+                is typing
+
+                <div class="flex items-center gap-1">
+
+                    <span class="w-1 h-1 rounded-full bg-brand-primary animate-bounce"></span>
+
+                    <span
+                        class="w-1 h-1 rounded-full bg-brand-primary animate-bounce"
+                        style="animation-delay:0.2s"
+                    ></span>
+
+                    <span
+                        class="w-1 h-1 rounded-full bg-brand-primary animate-bounce"
+                        style="animation-delay:0.4s"
+                    ></span>
+
+                </div>
+
+            </div>
+
+
+            <!-- INPUT -->
+            <div
+                class="chat-input-area p-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-900/90 backdrop-blur-md transition-colors"
+            >
+
+                <div class="flex items-end gap-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-1 shadow-sm">
+
+                    <button class="p-2.5 sm:p-3 text-slate-400 hover:text-brand-secondary transition-colors rounded-xl shrink-0">
+                        <i class="fa-solid fa-face-smile"></i>
+                    </button>
+
+                    <textarea
+                        id="chatInput"
+                        rows="1"
+                        placeholder="Start by sending Hello 👋..."
+                        class="flex-1 bg-transparent text-sm text-slate-800 dark:text-white placeholder-slate-400 focus:outline-none resize-none py-3 px-1"
+                        oninput="this.style.height=''; this.style.height=this.scrollHeight+'px';"
+                        onkeydown="handleTyping(event)"
+                    ></textarea>
+
+                    <button
+                        onclick="sendMessage()"
+                        id="sendBtn"
+                        class="p-2.5 sm:p-3 bg-brand-primary hover:bg-indigo-600 text-white rounded-xl shadow-md transition-colors shrink-0 m-1 flex items-center justify-center min-w-[44px]"
+                    >
+                        <i class="fa-solid fa-paper-plane text-sm"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+        <section id="page-settings" class="spa-page hidden space-y-6 py-4">
+            <div class="max-w-2xl mx-auto space-y-6">
+                <div>
+                    <h2 class="text-2xl font-display font-bold text-slate-800 dark:text-white">Preferences</h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Manage your network settings and visual aesthetics.</p>
+                </div>
+
+                <div class="glass-panel p-6 rounded-3xl space-y-6 shadow-xl">
+                    <!-- Notifications -->
+                    <div class="flex items-center justify-between py-3 border-b border-slate-100 dark:border-slate-800 transition-colors">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-900/30 flex items-center justify-center text-brand-primary">
+                                <i class="fa-solid fa-bell"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-slate-800 dark:text-white">Push Notifications</h4>
+                                <p class="text-[10px] text-slate-500 dark:text-slate-400">Receive alerts for messages and follows.</p>
+                            </div>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" class="sr-only peer" checked>
+                            <div class="w-11 h-6 bg-slate-200 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand-primary"></div>
+                        </label>
+                    </div>
+
+                    <!-- Online Status -->
+                    <div class="flex items-center justify-between py-3 border-b border-slate-100 dark:border-slate-800 transition-colors">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-900/30 flex items-center justify-center text-brand-secondary">
+                                <i class="fa-solid fa-eye"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-slate-800 dark:text-white">Show Online Status</h4>
+                                <p class="text-[10px] text-slate-500 dark:text-slate-400">Let others see when you are active.</p>
+                            </div>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" class="sr-only peer" checked>
+                            <div class="w-11 h-6 bg-slate-200 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand-primary"></div>
+                        </label>
+                    </div>
+
+                    <!-- NEW THEME SWITCHER -->
+                    <div class="py-3">
+                        <h4 class="text-sm font-bold text-slate-800 dark:text-white mb-3">Theme Aesthetic</h4>
+                        <div class="flex flex-wrap gap-4">
+                            <button onclick="setTheme('light')" class="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/50 text-slate-700 dark:text-slate-400 font-bold text-xs border border-transparent hover:border-slate-300 dark:hover:border-slate-600 transition-all shadow-sm">
+                                <i class="fa-solid fa-sun text-amber-500"></i> Light (Clean)
+                            </button>
+                            <button onclick="setTheme('dark')" class="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 text-white font-bold text-xs border border-slate-700 hover:border-brand-secondary transition-all shadow-lg shadow-brand-primary/20">
+                                <i class="fa-solid fa-moon text-brand-secondary"></i> Dark (Neon)
+                            </button>
+                        </div>
+                        <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-3">Switch instantly between soft pastel glass and immersive glowing neon environments.</p>
+                    </div>
+                </div>
+
+                <div class="text-center pt-4">
+                    <p class="text-xs text-slate-400 font-medium">UK Connect v1.0.0 • Light & Dark Engine</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Theme Switching Logic
+        function setTheme(theme) {
+            const htmlElement = document.documentElement;
+            if (theme === 'dark') {
+                htmlElement.classList.remove('light');
+                htmlElement.classList.add('dark');
+                showToast('Aesthetic Updated', 'Neon Dark Mode Activated 🌙');
+            } else {
+                htmlElement.classList.remove('dark');
+                htmlElement.classList.add('light');
+                showToast('Aesthetic Updated', 'Clean Light Mode Activated ☀️');
+            }
+        }
+
+        // Data Store
+        const users = {
+            'abhishek': {
+                id: 'abhishek',
+                name: 'Abhishek Sharma',
+                handle: '@abhishek',
+                avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80',
+                cover: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1000&q=80',
+                bio: 'Full-stack wizard building next-gen web apps. Coffee addict, dark mode enthusiast, and open-source contributor. 🚀',
+                status: 'Coding',
+                followers: 0,
+                following: 0,
+                vibeScore: 0,
+                vibes: ['Phoenix', 'Night Owl', 'Tech Lead'],
+                posts: [
+                    { time: '2 hours ago', content: 'Just pushed a massive update to the new SPA routing system! 💻 #WebDev', likes: 45, comments: 12 },
+                    { time: 'Yesterday', content: 'Anyone else feeling the aesthetic of these smooth neumorphic UI trends? It is so clean.', likes: 112, comments: 8 }
+                ]
+            },
+            'sakshi': {
+                id: 'sakshi',
+                name: 'Sakshi Patel',
+                handle: '@sakshi',
+                avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=300&q=80',
+                cover: 'https://images.unsplash.com/photo-1557672172-298e090bd0f1?auto=format&fit=crop&w=1000&q=80',
+                bio: 'Designing UI magic ✨ Creating experiences that feel natural. Figma is my canvas, CSS is my paintbrush.',
+                status: 'Vibing',
+                followers: 0,
+                following: 0,
+                vibeScore: 0,
+                vibes: ['Neon', 'Creative', 'Art Lover'],
+                posts: [
+                    { time: '1 hour ago', content: 'Working on some pastel gradients today. Colors really do affect mood! 🎨', likes: 234, comments: 45 },
+                    { time: '2 days ago', content: 'Just dropped a new UI kit on my portfolio. Check it out guys!', likes: 543, comments: 67 }
+                ]
+            }
+        };
+// ==========================================
+// CURRENT USER HANDLE + BACKEND CONNECTION
+// ==========================================
+
+const UK_CONNECT_API = 'http://localhost:5000';
+// A saved browser handle is only a candidate until the backend confirms it.
+const savedHandleCandidate = localStorage.getItem('ukConnectHandle') || '';
+let currentUserHandle = '';
+let isSavingHandle = false;
+
+function validateHandleInput() {
+    const input = document.getElementById('handleInput');
+    const error = document.getElementById('handleError');
+
+    if (!input || !error) return;
+
+    const value = input.value.trim().toLowerCase();
+    input.value = value;
+
+    if (value === '') {
+        error.innerText = '';
+        return;
+    }
+
+    if (!/^@[a-z0-9_]{1,24}$/.test(value)) {
+        error.innerText = 'Use @ followed by 1–24 lowercase letters, numbers or underscores.';
+        return;
+    }
+
+    // These two profiles are demo profiles already included in this frontend.
+    if (Object.values(users).some(user => user.handle.toLowerCase() === value)) {
+        error.innerText = 'This handle is already taken.';
+        return;
+    }
+
+    error.innerText = '';
+}
+
+async function saveHandle() {
+    const input = document.getElementById('handleInput');
+    const error = document.getElementById('handleError');
+    const gate = document.getElementById('handleGate');
+    const button = gate ? gate.querySelector('button[onclick="saveHandle()"]') : null;
+
+    if (!input || !error || isSavingHandle) return;
+
+    const handle = input.value.trim().toLowerCase();
+
+    if (!handle) {
+        error.innerText = 'Please enter your handle.';
+        return;
+    }
+
+    if (!/^@[a-z0-9_]{1,24}$/.test(handle)) {
+        error.innerText = 'Use @ followed by 1–24 lowercase letters, numbers or underscores.';
+        return;
+    }
+
+    if (Object.values(users).some(user => user.handle.toLowerCase() === handle)) {
+        error.innerText = 'This handle is already taken. Choose another one.';
+        return;
+    }
+
+    isSavingHandle = true;
+    error.innerText = 'Saving your handle...';
+    if (button) {
+        button.disabled = true;
+        button.dataset.originalText = button.innerText;
+        button.innerText = 'Creating...';
+        button.classList.add('opacity-70', 'cursor-not-allowed');
+    }
+
+    try {
+        const response = await fetch(`${UK_CONNECT_API}/api/users/register`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ handle })
+        });
+
+        const result = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+            error.innerText = result.message || 'Could not create this handle. Please try another one.';
+            return;
+        }
+
+        // Only save to this browser after the backend confirms the registration.
+        currentUserHandle = result.user.handle;
+        localStorage.setItem('ukConnectHandle', currentUserHandle);
+
+        applyCurrentUserHandle();
+        if (gate) gate.classList.add('hidden');
+
+        showToast('Handle Created', `Welcome ${currentUserHandle} 👋`);
+    } catch (networkError) {
+        console.error('UK Connect registration failed:', networkError);
+        error.innerText = 'Cannot reach the backend. Make sure node server.js is running, then try again.';
+    } finally {
+        isSavingHandle = false;
+        if (button) {
+            button.disabled = false;
+            button.innerText = button.dataset.originalText || 'Create Handle';
+            button.classList.remove('opacity-70', 'cursor-not-allowed');
+        }
+    }
+}
+
+
+function applyCurrentUserHandle() {
+
+    if (!currentUserHandle) return;
+
+    // Header
+    const handleText =
+        document.getElementById('currentHandleText');
+
+    if (handleText) {
+        handleText.innerText = currentUserHandle;
+    }
+
+    const handleBadge =
+        document.getElementById('currentHandleBadge');
+
+    if (handleBadge) {
+        handleBadge.classList.remove('hidden');
+    }
+
+    // Hero text
+    const heroHandle =
+        document.getElementById('heroCurrentHandle');
+
+    if (heroHandle) {
+        heroHandle.innerText = currentUserHandle;
+    }
+
+    // Search description
+    const searchUserText =
+        document.getElementById('searchCurrentHandle');
+
+    if (searchUserText) {
+        searchUserText.innerText = currentUserHandle;
+    }
+}
+
+
+async function initHandleSystem() {
+    const gate = document.getElementById('handleGate');
+    const error = document.getElementById('handleError');
+
+    if (!gate) return;
+
+    // First-time visitors should see the gate. It starts hidden in the HTML
+    // so returning visitors do not see it flash while their saved handle is checked.
+    if (!savedHandleCandidate) {
+        gate.classList.remove('hidden');
+        return;
+    }
+
+    const candidate = savedHandleCandidate.trim().toLowerCase();
+    if (!/^@[a-z0-9_]{1,24}$/.test(candidate)) {
+        localStorage.removeItem('ukConnectHandle');
+        gate.classList.remove('hidden');
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            `${UK_CONNECT_API}/api/users/check?handle=${encodeURIComponent(candidate)}`
+        );
+        const result = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+            throw new Error(result.message || 'Could not verify saved handle.');
+        }
+
+        if (result.exists && result.user && result.user.handle) {
+            currentUserHandle = result.user.handle;
+            applyCurrentUserHandle();
+            gate.classList.add('hidden');
+            handleSearch();
+            return;
+        }
+
+        // The browser had an old handle that is not registered in MongoDB.
+        localStorage.removeItem('ukConnectHandle');
+        currentUserHandle = '';
+        gate.classList.remove('hidden');
+    } catch (errorFromServer) {
+        console.error('Could not verify saved UK Connect handle:', errorFromServer);
+        currentUserHandle = '';
+        gate.classList.remove('hidden');
+        if (error) {
+            error.innerText = 'Could not verify your saved handle. Make sure the backend is running, then try creating a handle.';
+        }
+    }
+}
+        // Chat State
+        let activeChatUserId = null;
+        let chatHistories = {
+            'abhishek': [],
+            'sakshi' : []
+        };
+
+        let isFollowed = { 'abhishek': false, 'sakshi': false };
+
+        // Conversation contacts stay visible after refresh. The backend is the source
+        // of truth for conversations with saved messages; localStorage also remembers
+        // chats the user opened before sending their first message.
+        let recentChatUserIds = [];
+        let conversationPreviewById = {};
+
+        function displayNameFromHandle(handle) {
+            return String(handle || '')
+                .replace(/^@/, '')
+                .split(/[_\s]+/)
+                .filter(Boolean)
+                .map(part => part.charAt(0).toUpperCase() + part.slice(1))
+                .join(' ') || handle;
+        }
+
+        function upsertRegisteredUser(dbUser) {
+            if (!dbUser || !dbUser.id || !dbUser.handle) return null;
+            const id = String(dbUser.id);
+            const handle = String(dbUser.handle).toLowerCase();
+            if (handle === currentUserHandle) return null;
+
+            if (!users[id]) {
+                users[id] = {
+                    id,
+                    name: displayNameFromHandle(handle),
+                    handle,
+                    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80',
+                    cover: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1000&q=80',
+                    bio: 'UK Connect member',
+                    status: 'New member',
+                    followers: 0,
+                    following: 0,
+                    vibeScore: 0,
+                    vibes: ['UK Connect Member'],
+                    posts: [],
+                    isRegistered: true
+                };
+            }
+
+            users[id].isRegistered = true;
+            users[id].handle = handle;
+            chatHistories[id] = chatHistories[id] || [];
+            isFollowed[id] = isFollowed[id] || false;
+            return users[id];
+        }
+
+        function getSavedChatHandles() {
+            try {
+                const saved = JSON.parse(localStorage.getItem('ukConnectRecentChats') || '[]');
+                return Array.isArray(saved)
+                    ? saved.filter(handle => typeof handle === 'string' && /^@[a-z0-9_]{1,24}$/.test(handle))
+                    : [];
+            } catch (error) {
+                return [];
+            }
+        }
+
+        function rememberChatUser(id) {
+            const user = users[id];
+            if (!user || user.handle === currentUserHandle) return;
+
+            recentChatUserIds = [id, ...recentChatUserIds.filter(existingId => existingId !== id)];
+
+            if (user.isRegistered && user.handle) {
+                const savedHandles = getSavedChatHandles().filter(handle => handle !== user.handle);
+                localStorage.setItem('ukConnectRecentChats', JSON.stringify([user.handle, ...savedHandles].slice(0, 100)));
+            }
+
+            const history = chatHistories[id] || [];
+            if (history.length && !conversationPreviewById[id]) {
+                conversationPreviewById[id] = { lastMessage: history[history.length - 1].text };
+            }
+            renderConversationList();
+        }
+
+        function renderConversationList() {
+            const container = document.getElementById('chatUserList');
+            const count = document.getElementById('chatCount');
+            if (!container) return;
+
+            const ids = [...new Set(recentChatUserIds)].filter(id =>
+                users[id] && users[id].handle !== currentUserHandle
+            );
+            container.innerHTML = '';
+
+            if (count) count.innerText = String(ids.length);
+
+            if (!ids.length) {
+                container.innerHTML = `
+                    <div class="text-center py-10 px-4">
+                        <div class="w-12 h-12 mx-auto rounded-2xl bg-indigo-50 dark:bg-slate-800 flex items-center justify-center text-brand-primary text-lg mb-3">
+                            <i class="fa-solid fa-message"></i>
+                        </div>
+                        <h4 class="text-sm font-bold text-slate-700 dark:text-white">No conversation yet</h4>
+                        <p class="text-[11px] text-slate-400 mt-1 leading-relaxed">Search for a username once, open the chat, and it will appear here for quick access.</p>
+                    </div>`;
+                return;
+            }
+
+            ids.forEach(id => {
+                const user = users[id];
+                const previewInfo = conversationPreviewById[id] || {};
+                const history = chatHistories[id] || [];
+                const lastMessage = previewInfo.lastMessage || (history.length ? history[history.length - 1].text : 'Open conversation');
+                const button = document.createElement('button');
+                button.id = `chat-item-${id}`;
+                button.type = 'button';
+                button.className = 'w-full p-3 rounded-2xl flex items-center gap-3 transition-all border text-left ' +
+                    (activeChatUserId === id
+                        ? 'bg-white dark:bg-slate-800 border-indigo-300 dark:border-indigo-700 shadow-sm'
+                        : 'bg-white/60 dark:bg-slate-800/60 border-transparent hover:bg-white dark:hover:bg-slate-800 hover:border-slate-200 dark:hover:border-slate-700');
+                button.addEventListener('click', () => selectChatUser(id));
+
+                const avatar = document.createElement('img');
+                avatar.src = user.avatar;
+                avatar.alt = user.name;
+                avatar.className = 'w-12 h-12 rounded-xl object-cover shadow-sm shrink-0';
+
+                const details = document.createElement('div');
+                details.className = 'flex-1 min-w-0';
+                const name = document.createElement('div');
+                name.className = 'text-sm font-bold text-slate-800 dark:text-white truncate';
+                name.textContent = user.name;
+                const handle = document.createElement('div');
+                handle.className = 'text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5';
+                handle.textContent = user.handle;
+                const preview = document.createElement('div');
+                preview.className = 'text-[10px] text-slate-400 truncate mt-1';
+                preview.textContent = lastMessage;
+                details.append(name, handle, preview);
+                button.append(avatar, details);
+                container.appendChild(button);
+            });
+        }
+
+        async function loadConversationList() {
+            if (!currentUserHandle) return;
+
+            const combinedIds = [];
+            const latestPreviews = {};
+
+            try {
+                const response = await fetch(`${UK_CONNECT_API}/api/conversations?handle=${encodeURIComponent(currentUserHandle)}`);
+                const result = await response.json().catch(() => ({}));
+                if (!response.ok) throw new Error(result.message || 'Could not load conversations.');
+
+                (result.conversations || []).forEach(conversation => {
+                    const user = upsertRegisteredUser(conversation);
+                    if (!user) return;
+                    if (!combinedIds.includes(user.id)) combinedIds.push(user.id);
+                    latestPreviews[user.id] = {
+                        lastMessage: conversation.lastMessage || 'Open conversation',
+                        lastMessageAt: conversation.lastMessageAt
+                    };
+                });
+            } catch (error) {
+                console.error('Could not load saved conversations:', error);
+            }
+
+            // Resolve contacts remembered in this browser, including chats opened before
+            // the first message was sent. Older chats with messages also come from MongoDB.
+            for (const handle of getSavedChatHandles()) {
+                let user = Object.values(users).find(item => item.isRegistered && item.handle === handle);
+                if (!user) {
+                    try {
+                        const response = await fetch(`${UK_CONNECT_API}/api/users/search?q=${encodeURIComponent(handle)}`);
+                        const result = await response.json().catch(() => ({}));
+                        const dbUser = (result.users || []).find(item => item.handle === handle);
+                        if (response.ok && dbUser) user = upsertRegisteredUser(dbUser);
+                    } catch (error) {
+                        console.error(`Could not restore chat contact ${handle}:`, error);
+                    }
+                }
+                if (user && !combinedIds.includes(user.id)) combinedIds.push(user.id);
+            }
+
+            // Keep demo chats that have actually been opened in this current session.
+            Object.keys(users).forEach(id => {
+                if (!users[id].isRegistered && recentChatUserIds.includes(id) && !combinedIds.includes(id)) {
+                    combinedIds.push(id);
+                }
+            });
+
+            // Newest database conversations first, followed by browser-remembered chats.
+            recentChatUserIds = combinedIds;
+            conversationPreviewById = { ...conversationPreviewById, ...latestPreviews };
+            renderConversationList();
+
+            if (!activeChatUserId) showChatEmptyState();
+        }
+
+        function showChatEmptyState() {
+            if (activeChatUserId && users[activeChatUserId]) return;
+            const name = document.getElementById('chatHeaderName');
+            const handle = document.getElementById('chatHeaderHandle');
+            const avatar = document.getElementById('chatHeaderAvatar');
+            const messages = document.getElementById('chatMessages');
+            if (name) name.innerText = 'Your conversations';
+            if (handle) handle.innerText = 'Select a chat to begin';
+            if (avatar) avatar.src = 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80';
+            if (messages) {
+                messages.innerHTML = `
+                    <div class="m-auto max-w-sm text-center px-6 py-10">
+                        <div class="w-16 h-16 mx-auto rounded-3xl bg-indigo-50 dark:bg-slate-800 flex items-center justify-center text-brand-primary text-2xl mb-4">
+                            <i class="fa-regular fa-comments"></i>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-800 dark:text-white">Your chats, all in one place</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">Choose someone from the conversation list, or use Explore Users to start a new chat. Your saved conversations will appear here next time.</p>
+                    </div>`;
+            }
+        }
+
+        // Navigation Function
+        function navigateTo(pageId) {
+if (pageId === 'search' && !currentUserHandle) {
+
+    const gate = document.getElementById('handleGate');
+
+    if (gate) {
+        gate.classList.remove('hidden');
+    }
+
+    showToast(
+        'Create your handle first',
+        'You need a handle before searching users.'
+    );
+
+    return;
+}
+
+    // ==========================================
+    // MOBILE CHAT MODE
+    // ==========================================
+    if (pageId === 'chat') {
+        document.body.classList.add('mobile-chat-page');
+    } else {
+        document.body.classList.remove('mobile-chat-page');
+
+        // Close mobile sidebar when leaving chat
+        if (typeof toggleMobileChatSidebar === 'function') {
+            toggleMobileChatSidebar(false);
+        }
+    }
+
+
+    // ==========================================
+    // HIDE ALL PAGES
+    // ==========================================
+    document.querySelectorAll('.spa-page').forEach(page => {
+        page.classList.add('hidden');
+        page.classList.remove('animate-[fadeIn_0.4s_ease-out]');
+    });
+
+
+    // ==========================================
+    // SHOW SELECTED PAGE
+    // ==========================================
+    const target = document.getElementById(`page-${pageId}`);
+
+    if (target) {
+        target.classList.remove('hidden');
+
+        // Restart animation
+        void target.offsetWidth;
+
+        target.classList.add('animate-[fadeIn_0.4s_ease-out]');
+    }
+
+
+    // ==========================================
+    // UPDATE DESKTOP NAVIGATION
+    // ==========================================
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove(
+            'bg-white',
+            'dark:bg-slate-800',
+            'shadow-sm',
+            'text-slate-800',
+            'dark:text-white'
+        );
+
+        btn.classList.add(
+            'text-slate-500',
+            'dark:text-slate-400'
+        );
+    });
+
+
+    const activeBtn = document.getElementById(`nav-${pageId}`);
+
+    if (activeBtn) {
+        activeBtn.classList.remove(
+            'text-slate-500',
+            'dark:text-slate-400'
+        );
+
+        activeBtn.classList.add(
+            'bg-white',
+            'dark:bg-slate-800',
+            'shadow-sm',
+            'text-slate-800',
+            'dark:text-white'
+        );
+    }
+
+
+    // ==========================================
+    // PROFILE PAGE
+    // ==========================================
+    if (
+        pageId === 'profile' &&
+        !document
+            .getElementById('profileName')
+            .innerText
+            .includes(users.abhishek.name)
+    ) {
+        switchProfile('abhishek');
+    }
+
+
+    // ==========================================
+    // CHAT PAGE
+    // ==========================================
+    if (pageId === 'chat') {
+
+        // Always refresh the saved conversation list when Launch Chat is opened.
+        loadConversationList();
+
+        if (activeChatUserId && users[activeChatUserId]) {
+            renderChatUser(activeChatUserId);
+            selectChatUser(activeChatUserId);
+        } else {
+            showChatEmptyState();
+        }
+updateMobileChatMenu();
+setupMobileChatHeaderScroll();
+
+    const header =
+        document.getElementById('siteHeader');
+
+    if (header && window.innerWidth < 768) {
+        header.classList.remove('mobile-header-visible');
+    }
+
+        setTimeout(() => {
+
+            const chatContainer =
+                document.getElementById('chatMessages');
+
+            if (chatContainer) {
+                chatContainer.scrollTop =
+                    chatContainer.scrollHeight;
+            }
+
+        }, 100);
+    }
+}
+        // Animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(10px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            @keyframes slideInRight {
+                from { opacity: 0; transform: translateX(20px); }
+                to { opacity: 1; transform: translateX(0); }
+            }
+            @keyframes popIn {
+                0% { opacity: 0; transform: scale(0.95); }
+                100% { opacity: 1; transform: scale(1); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        function showToast(title, message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastTitle').innerText = title;
+            document.getElementById('toastMsg').innerText = message;
+            
+            toast.classList.remove('translate-x-72', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-x-72', 'opacity-0');
+            }, 3000);
+        }
+
+        let userSearchRequestId = 0;
+
+        async function handleSearch() {
+            if (!currentUserHandle) return;
+
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            const resultsContainer = document.getElementById('searchResults');
+            const noUserFound = document.getElementById('noUserFound');
+            const clearBtn = document.getElementById('clearSearchBtn');
+            const countDisplay = document.getElementById('searchResultCount');
+
+            if (query.length > 0) clearBtn.classList.remove('hidden');
+            else clearBtn.classList.add('hidden');
+
+            resultsContainer.innerHTML = '';
+
+            if (query === '') {
+                noUserFound.classList.add('hidden');
+                countDisplay.innerText = '';
+                return;
+            }
+
+            const requestId = ++userSearchRequestId;
+            const demoMatches = Object.values(users).filter(user =>
+                user.handle !== currentUserHandle &&
+                [user.id, user.name, user.handle].some(value =>
+                    String(value || '').toLowerCase().includes(query)
+                )
+            );
+
+            try {
+                const response = await fetch(
+                    `${UK_CONNECT_API}/api/users/search?q=${encodeURIComponent(query)}`
+                );
+                const result = await response.json().catch(() => ({}));
+                if (!response.ok) {
+                    throw new Error(result.message || 'Could not search registered users.');
+                }
+                // Ignore older responses if the user has already typed a newer query.
+                if (requestId !== userSearchRequestId) return;
+
+                const registeredMatches = (result.users || [])
+                    .filter(user => user.handle !== currentUserHandle)
+                    .map(dbUser => upsertRegisteredUser(dbUser))
+                    .filter(Boolean);
+
+                // Merge demo profiles and database users without duplicate handles.
+                const combined = [];
+                const seenHandles = new Set();
+                [...demoMatches, ...registeredMatches].forEach(user => {
+                    const key = String(user.handle || '').toLowerCase();
+                    if (!key || seenHandles.has(key)) return;
+                    seenHandles.add(key);
+                    combined.push(user);
+                });
+
+                combined.forEach(user => renderUserCard(user, resultsContainer));
+                if (combined.length > 0) {
+                    noUserFound.classList.add('hidden');
+                    countDisplay.innerText = `Showing ${combined.length} handle(s)`;
+                } else {
+                    noUserFound.classList.remove('hidden');
+                    countDisplay.innerText = 'Showing 0 handles';
+                }
+            } catch (error) {
+                console.error('User search failed:', error);
+                if (requestId !== userSearchRequestId) return;
+
+                // Demo profiles remain searchable if the backend is offline.
+                demoMatches.forEach(user => renderUserCard(user, resultsContainer));
+                if (demoMatches.length > 0) {
+                    noUserFound.classList.add('hidden');
+                    countDisplay.innerText = `Showing ${demoMatches.length} demo handle(s); database search unavailable`;
+                } else {
+                    noUserFound.classList.remove('hidden');
+                    countDisplay.innerText = 'Could not search the database. Check that the backend is running.';
+                }
+            }
+        }
+
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            handleSearch();
+        }
+
+        function setSearch(val) {
+            document.getElementById('searchInput').value = val;
+            handleSearch();
+        }
+
+        function renderUserCard(user, container) {
+            const card = document.createElement('div');
+            card.className = 'glass-card p-5 rounded-3xl flex items-center gap-4 animate-[popIn_0.3s_ease-out]';
+            card.innerHTML = `
+                <img src="${user.avatar}" class="w-16 h-16 rounded-2xl object-cover shadow-sm" alt="${user.name}">
+                <div class="flex-1">
+                    <h3 class="text-sm font-bold text-slate-800 dark:text-white">${user.name}</h3>
+                    <p class="text-xs text-brand-primary dark:text-brand-secondary font-mono">${user.handle}</p>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 line-clamp-1">${user.bio}</p>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <button onclick="quickSelectUser('${user.id}')" class="w-8 h-8 rounded-full bg-indigo-50 dark:bg-indigo-900/30 text-brand-primary dark:text-indigo-400 flex items-center justify-center hover:bg-brand-primary hover:text-white dark:hover:text-white transition-all shadow-sm">
+                        <i class="fa-solid fa-comment text-xs"></i>
+                    </button>
+                    <button onclick="quickViewProfile('${user.id}')" class="w-8 h-8 rounded-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center hover:bg-slate-100 dark:hover:bg-slate-700 transition-all shadow-sm">
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+            `;
+            container.appendChild(card);
+        }
+// ==========================================
+// MOBILE GLOBAL MENU
+// ==========================================
+
+function updateMobileChatMenu() {
+
+    const section =
+        document.getElementById('mobileMiniMessagesSection');
+
+    const list =
+        document.getElementById('mobileMiniMessagesList');
+
+    if (!section || !list) return;
+
+    // Only show this section on mobile Chat
+    if (
+        window.innerWidth >= 768 ||
+        !document.body.classList.contains('mobile-chat-page')
+    ) {
+        section.classList.add('hidden');
+        return;
+    }
+
+    section.classList.remove('hidden');
+
+    // No selected chat
+    if (!activeChatUserId || !users[activeChatUserId]) {
+
+        list.innerHTML = `
+            <div class="px-3 py-3 text-[11px] text-slate-400">
+                No conversation yet.
+            </div>
+        `;
+
+        return;
+    }
+
+    const user = users[activeChatUserId];
+
+    const history =
+        chatHistories[activeChatUserId] || [];
+
+    const lastMessage =
+        history.length > 0
+            ? history[history.length - 1]
+            : null;
+
+    const preview =
+        lastMessage
+            ? lastMessage.text
+            : 'No messages yet';
+
+    list.innerHTML = `
+        <button
+            onclick="selectMobileMiniChat('${user.id}')"
+            class="w-full p-3 rounded-2xl flex items-center gap-3 text-left bg-slate-50 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-slate-700 transition-all"
+        >
+
+            <div class="relative shrink-0">
+
+                <img
+                    src="${user.avatar}"
+                    class="w-10 h-10 rounded-xl object-cover"
+                >
+
+                <span
+                    class="absolute -bottom-1 -right-1 w-3 h-3 bg-emerald-400 border-2 border-white dark:border-slate-800 rounded-full"
+                ></span>
+
+            </div>
+
+            <div class="min-w-0 flex-1">
+
+                <div class="text-xs font-bold text-slate-800 dark:text-white truncate">
+                    ${user.name}
+                </div>
+
+                <div class="text-[10px] text-slate-400 truncate">
+                    ${preview}
+                </div>
+
+            </div>
+
+        </button>
+    `;
+}
+function selectMobileMiniChat(id) {
+
+    activeChatUserId = id;
+
+    toggleMobileMainMenu(false);
+
+    selectChatUser(id);
+}
+function toggleMobileMainMenu(open) {
+
+    const menu = document.getElementById('mobileMainMenu');
+    const backdrop = document.getElementById('mobileMainBackdrop');
+
+    if (!menu || !backdrop) return;
+
+    if (open) {
+
+        menu.classList.add('mobile-open');
+        backdrop.classList.add('mobile-open');
+
+    } else {
+
+        menu.classList.remove('mobile-open');
+        backdrop.classList.remove('mobile-open');
+
+    }
+}
+
+
+function mobileNavigate(pageId) {
+
+    // Close mobile menu first
+    toggleMobileMainMenu(false);
+
+    // Then open the selected page
+    navigateTo(pageId);
+}
+
+
+// Clicking outside the menu closes it
+document.getElementById('mobileMainBackdrop').addEventListener('click', () => {
+    toggleMobileMainMenu(false);
+});
+        function quickSelectUser(id) {
+    if (!users[id]) return;
+
+    activeChatUserId = id;
+
+    navigateTo('chat');
+
+    showToast(
+        'Chat Launched',
+        `Connected to ${users[id].name}`
+    );
+}
+function renderChatUser(id) {
+    // Keep the full list instead of replacing it with only the last-opened person.
+    renderConversationList();
+}
+
+        function quickViewProfile(id) {
+            switchProfile(id);
+            navigateTo('profile');
+        }
+
+        function switchProfile(id) {
+            const user = users[id];
+            if(!user) return;
+
+            ['abhishek', 'sakshi'].forEach(uid => {
+                const btn = document.getElementById(`prof-btn-${uid}`);
+                if (!btn) return;
+                if(uid === id) {
+                    btn.classList.replace('glass-card', 'glass-panel');
+                    btn.classList.add('text-brand-primary');
+                    btn.classList.remove('text-slate-500', 'dark:text-slate-400');
+                } else {
+                    btn.classList.replace('glass-panel', 'glass-card');
+                    btn.classList.remove('text-brand-primary');
+                    btn.classList.add('text-slate-500', 'dark:text-slate-400');
+                }
+            });
+
+            document.getElementById('profileCover').src = user.cover;
+            document.getElementById('profileAvatar').src = user.avatar;
+            document.getElementById('profileName').innerText = user.name;
+            document.getElementById('profileHandle').innerText = user.handle;
+            document.getElementById('profileBio').innerText = user.bio;
+            document.getElementById('profileStatusText').innerHTML = `<i class="fa-solid fa-bolt"></i> ${user.status}`;
+            
+            animateValue("statFollowers", 0, isFollowed[id] ? user.followers + 1 : user.followers, 500);
+            animateValue("statFollowing", 0, user.following, 500);
+            document.getElementById('statVibeScore').innerText = user.vibeScore;
+
+            const followBtn = document.getElementById('followBtn');
+            if (isFollowed[id]) {
+                followBtn.innerHTML = '<i class="fa-solid fa-check"></i> Following';
+                followBtn.classList.replace('glass-card', 'bg-slate-100');
+                followBtn.classList.add('text-slate-800', 'border', 'border-slate-300', 'dark:bg-slate-800', 'dark:border-slate-600', 'dark:text-white');
+            } else {
+                followBtn.innerHTML = '<i class="fa-solid fa-plus"></i> Follow';
+                followBtn.classList.replace('bg-slate-100', 'glass-card');
+                followBtn.classList.remove('border', 'border-slate-300', 'dark:bg-slate-800', 'dark:border-slate-600', 'dark:text-white');
+            }
+            followBtn.onclick = () => toggleFollow(id);
+            document.getElementById('profileChatBtn').onclick = () => {
+    activeChatUserId = id;
+    navigateTo('chat');
+};
+
+            const vibesContainer = document.getElementById('profileVibes');
+            vibesContainer.innerHTML = '';
+            user.vibes.forEach(vibe => {
+                const span = document.createElement('span');
+                span.className = 'px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[10px] font-bold text-slate-600 dark:text-slate-300 shadow-sm';
+                span.innerText = vibe;
+                vibesContainer.appendChild(span);
+            });
+
+            const postsContainer = document.getElementById('profilePostsContainer');
+            postsContainer.innerHTML = '';
+            user.posts.forEach((post, idx) => {
+                const div = document.createElement('div');
+                div.className = 'glass-card p-5 rounded-2xl animate-[slideInRight_0.4s_ease-out] border border-slate-200 dark:border-slate-700 shadow-sm';
+                div.style.animationDelay = `${idx * 0.1}s`;
+                div.innerHTML = `
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center gap-2">
+                            <img src="${user.avatar}" class="w-6 h-6 rounded-full object-cover">
+                            <span class="text-xs font-bold text-slate-800 dark:text-white">${user.name}</span>
+                        </div>
+                        <span class="text-[10px] text-slate-400">${post.time}</span>
+                    </div>
+                    <p class="text-xs text-slate-600 dark:text-slate-300 pl-8 leading-relaxed">${post.content}</p>
+                    <div class="flex items-center gap-4 mt-3 pl-8">
+                        <button class="text-[10px] text-slate-400 hover:text-brand-accent transition-colors"><i class="fa-solid fa-heart"></i> ${post.likes}</button>
+                        <button class="text-[10px] text-slate-400 hover:text-brand-secondary transition-colors"><i class="fa-solid fa-comment"></i> ${post.comments}</button>
+                    </div>
+                `;
+                postsContainer.appendChild(div);
+            });
+        }
+
+        function toggleFollow(id) {
+            isFollowed[id] = !isFollowed[id];
+            switchProfile(id);
+            showToast(isFollowed[id] ? 'Followed' : 'Unfollowed', `You are ${isFollowed[id] ? 'now' : 'no longer'} following ${users[id].handle}`);
+        }
+
+        function animateValue(id, start, end, duration) {
+            const obj = document.getElementById(id);
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                obj.innerHTML = Math.floor(progress * (end - start) + start);
+                if (progress < 1) window.requestAnimationFrame(step);
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        function selectChatUser(id) {
+    const user = users[id];
+
+    if (!user) return;
+
+    activeChatUserId = id;
+    rememberChatUser(id);
+
+    // Update selected sidebar item
+    const item = document.getElementById(`chat-item-${id}`);
+
+    if (item) {
+        item.classList.add(
+            'bg-white',
+            'dark:bg-slate-800',
+            'border-slate-200',
+            'dark:border-slate-700',
+            'shadow-sm'
+        );
+
+        item.classList.remove('border-transparent');
+    }
+
+    // Update chat header
+    document.getElementById('chatHeaderAvatar').src = user.avatar;
+    document.getElementById('chatHeaderName').innerText = user.name;
+    document.getElementById('chatHeaderHandle').innerText = user.handle;
+
+    renderChatMessages();
+
+    // MongoDB users load their saved conversation. Demo profiles keep local demo chat.
+    if (user.isRegistered) {
+        loadSavedMessagesForChat(id);
+    }
+
+if (window.innerWidth < 768) {
+
+    updateMobileChatMenu();
+
+    toggleMobileMainMenu(false);
+}
+}
+
+        function viewActiveChatProfile() {
+            quickViewProfile(activeChatUserId);
+        }
+
+        function renderChatMessages() {
+    const container = document.getElementById('chatMessages');
+    container.innerHTML = '';
+
+    const msgs = chatHistories[activeChatUserId] || [];
+
+    msgs.forEach(msg => {
+        const wrapper = document.createElement('div');
+
+        // NO animation here
+        wrapper.className = `flex flex-col ${
+            msg.sender === 'me' ? 'items-end' : 'items-start'
+        } max-w-[80%] ${
+            msg.sender === 'me' ? 'self-end' : 'self-start'
+        }`;
+
+        const bubble = document.createElement('div');
+
+        if (msg.sender === 'me') {
+            bubble.className =
+                'px-4 py-2.5 rounded-2xl rounded-tr-sm bg-brand-primary text-white text-sm shadow-md shadow-indigo-200 dark:shadow-indigo-900/50';
+        } else {
+            bubble.className =
+                'px-4 py-2.5 rounded-2xl rounded-tl-sm bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-sm shadow-sm transition-colors';
+        }
+
+        bubble.innerText = msg.text;
+
+        // Time + status
+        const meta = document.createElement('div');
+
+        meta.className =
+            'text-[9px] text-slate-400 mt-1 px-1 font-medium flex items-center gap-1';
+
+        meta.innerHTML = `
+            <span>${msg.time}</span>
+
+            ${
+                msg.sender === 'me'
+                    ? `<span id="status-${msg.id}" class="message-status">
+                        ${getMessageStatus(msg.status)}
+                       </span>`
+                    : ''
+            }
+        `;
+
+        wrapper.appendChild(bubble);
+        wrapper.appendChild(meta);
+
+        container.appendChild(wrapper);
+    });
+
+    container.scrollTop = container.scrollHeight;
+}
+let mobileChatHeaderScrollReady = false;
+
+function setupMobileChatHeaderScroll() {
+
+    if (mobileChatHeaderScrollReady) return;
+
+    const chatMessages =
+        document.getElementById('chatMessages');
+
+    const header =
+        document.getElementById('siteHeader');
+
+    if (!chatMessages || !header) return;
+
+    mobileChatHeaderScrollReady = true;
+
+    let lastScrollTop = 0;
+
+    chatMessages.addEventListener('scroll', () => {
+
+        if (window.innerWidth >= 768) return;
+
+        if (!document.body.classList.contains('mobile-chat-page')) {
+            return;
+        }
+
+        const currentScrollTop =
+            chatMessages.scrollTop;
+
+        // Scrolling DOWN
+        if (
+            currentScrollTop >
+            lastScrollTop + 5
+        ) {
+            header.classList.remove(
+                'mobile-header-visible'
+            );
+        }
+
+        // Scrolling UP
+        else if (
+            currentScrollTop <
+            lastScrollTop - 5
+        ) {
+            header.classList.add(
+                'mobile-header-visible'
+            );
+        }
+
+        lastScrollTop = currentScrollTop;
+    });
+}
+function getMessageStatus(status) {
+    if (status === 'sending') {
+        return `<span class="text-slate-400">🕐</span>`;
+    }
+
+    if (status === 'sent') {
+        return `<span class="text-slate-400">✓</span>`;
+    }
+
+    if (status === 'delivered') {
+        return `<span class="text-slate-400">✓✓</span>`;
+    }
+
+    if (status === 'seen') {
+        return `<span class="text-sky-500 font-bold">✓✓</span>`;
+    }
+
+    return '';
+}
+
+        function handleTyping(e) {
+            if(e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        }
+
+        async function loadSavedMessagesForChat(chatId) {
+    const user = users[chatId];
+    if (!user || !user.isRegistered || !currentUserHandle) return;
+
+    try {
+        const params = new URLSearchParams({
+            me: currentUserHandle,
+            with: user.handle
+        });
+        const response = await fetch(`${UK_CONNECT_API}/api/messages?${params.toString()}`);
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(result.message || 'Could not load saved messages.');
+
+        // Do not switch the visible chat if the user clicked another person while loading.
+        chatHistories[chatId] = (result.messages || []).map(message => ({
+            id: message.id,
+            sender: message.fromHandle === currentUserHandle ? 'me' : 'them',
+            text: message.text,
+            time: new Date(message.createdAt).toLocaleTimeString([], {
+                hour: '2-digit', minute: '2-digit'
+            }),
+            status: 'sent'
+        }));
+
+        if (chatHistories[chatId].length) {
+            const latest = chatHistories[chatId][chatHistories[chatId].length - 1];
+            conversationPreviewById[chatId] = { lastMessage: latest.text };
+        }
+        renderConversationList();
+        if (activeChatUserId === chatId) renderChatMessages();
+    } catch (error) {
+        console.error('Loading chat history failed:', error);
+        if (activeChatUserId === chatId) {
+            showToast('Could not load messages', 'Check that the backend is running and try selecting the chat again.');
+        }
+    }
+}
+
+        async function sendMessage() {
+    const input = document.getElementById('chatInput');
+    const text = input.value.trim();
+
+    if (!text) return;
+
+    if (!activeChatUserId || !users[activeChatUserId]) {
+        showToast('No Chat Selected', 'Search for a username and open a chat first.');
+        return;
+    }
+
+    const chatId = activeChatUserId;
+    const targetUser = users[chatId];
+    if (!chatHistories[chatId]) chatHistories[chatId] = [];
+
+    // Registered MongoDB users use the backend so messages survive refreshes.
+    if (targetUser.isRegistered) {
+        if (!currentUserHandle) {
+            showToast('Handle needed', 'Create your UK Connect handle first.');
+            return;
+        }
+
+        const sendButton = document.querySelector('#page-chat button[onclick="sendMessage()"]');
+        if (sendButton) sendButton.disabled = true;
+
+        try {
+            const response = await fetch(`${UK_CONNECT_API}/api/messages`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    fromHandle: currentUserHandle,
+                    toHandle: targetUser.handle,
+                    text
+                })
+            });
+            const result = await response.json().catch(() => ({}));
+            if (!response.ok) throw new Error(result.message || 'Message could not be saved.');
+
+            const saved = result.message;
+            chatHistories[chatId].push({
+                id: saved.id,
+                sender: 'me',
+                text: saved.text,
+                time: new Date(saved.createdAt).toLocaleTimeString([], {
+                    hour: '2-digit', minute: '2-digit'
+                }),
+                status: 'sent'
+            });
+
+            input.value = '';
+            input.style.height = 'auto';
+            conversationPreviewById[chatId] = { lastMessage: saved.text, lastMessageAt: saved.createdAt };
+            rememberChatUser(chatId);
+            renderConversationList();
+            if (activeChatUserId === chatId) renderChatMessages();
+        } catch (error) {
+            console.error('Saving message failed:', error);
+            showToast('Message not saved', error.message || 'Make sure the backend is running.');
+        } finally {
+            if (sendButton) sendButton.disabled = false;
+        }
+        return;
+    }
+
+    // The original local-only demo chat remains available for built-in demo profiles.
+    const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    const demoMessage = { sender: 'me', text, time, status: 'sending' };
+    chatHistories[chatId].push(demoMessage);
+    input.value = '';
+    input.style.height = 'auto';
+    renderChatMessages();
+
+    setTimeout(() => {
+        demoMessage.status = 'sent';
+        if (activeChatUserId === chatId) renderChatMessages();
+    }, 500);
+
+    setTimeout(() => {
+        demoMessage.status = 'delivered';
+        if (activeChatUserId === chatId) renderChatMessages();
+    }, 1000);
+
+    simulateReply(chatId, demoMessage);
+}
+
+        function simulateReply(chatId, sentMessage) {
+    const indicator = document.getElementById('typingIndicator');
+    const container = document.getElementById('chatMessages');
+    const user = users[chatId];
+    if (!user || user.isRegistered) return;
+
+    document.getElementById('typingName').innerText = user.name.split(' ')[0];
+    indicator.classList.remove('hidden');
+    container.appendChild(indicator);
+    container.scrollTop = container.scrollHeight;
+
+    setTimeout(() => {
+        indicator.classList.add('hidden');
+        const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        const responses = [
+            "That's exactly what I was thinking! 😂",
+            "Aesthetic vibes ✨",
+            "For real? Let me check that out.",
+            "Exactly! The UI is so clean.",
+            "Wait, hold up... really? 🧐"
+        ];
+        const replyText = responses[Math.floor(Math.random() * responses.length)];
+        sentMessage.status = 'seen';
+        chatHistories[chatId].push({ sender: 'them', text: replyText, time });
+        if (activeChatUserId === chatId) renderChatMessages();
+    }, 2000);
+}
+
+        // Particle System
+        const canvas = document.getElementById('bgCanvas');
+        const ctx = canvas.getContext('2d');
+        let width, height, particles = [];
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.size = Math.random() * 1.5 + 0.5;
+                this.speedX = Math.random() * 0.4 - 0.2;
+                this.speedY = Math.random() * 0.4 - 0.2;
+                this.alpha = Math.random() * 0.5 + 0.1;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x > width) this.x = 0; else if (this.x < 0) this.x = width;
+                if (this.y > height) this.y = 0; else if (this.y < 0) this.y = height;
+            }
+            draw(isDark) {
+                // Change color based on theme
+                ctx.fillStyle = isDark ? `rgba(56, 189, 248, ${this.alpha})` : `rgba(99, 102, 241, ${this.alpha})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+function toggleMobileChatSidebar(open) {
+    const sidebar = document.getElementById('chatSidebar');
+    const backdrop = document.getElementById('mobileChatBackdrop');
+
+    if (!sidebar || !backdrop) return;
+
+    if (window.innerWidth >= 768) {
+        sidebar.classList.remove('mobile-open');
+        backdrop.classList.remove('mobile-open');
+        document.body.classList.remove('overflow-hidden');
+        return;
+    }
+
+    if (open) {
+        sidebar.classList.add('mobile-open');
+        backdrop.classList.add('mobile-open');
+        document.body.classList.add('overflow-hidden');
+    } else {
+        sidebar.classList.remove('mobile-open');
+        backdrop.classList.remove('mobile-open');
+        document.body.classList.remove('overflow-hidden');
+    }
+}
+
+        function initParticles() {
+            particles = [];
+            let count = Math.min(window.innerWidth / 15, 60);
+            for (let i = 0; i < count; i++) particles.push(new Particle());
+        }
+
+        function animateCanvas() {
+            ctx.clearRect(0, 0, width, height);
+            const isDark = document.documentElement.classList.contains('dark');
+            
+            for(let i=0; i<particles.length; i++) {
+                particles[i].update();
+                particles[i].draw(isDark);
+                
+                for(let j=i+1; j<particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx*dx + dy*dy);
+                    
+                    if(dist < 120) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = isDark 
+                            ? `rgba(56, 189, 248, ${0.1 - dist/1200})` 
+                            : `rgba(99, 102, 241, ${0.1 - dist/1200})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animateCanvas);
+        }
+
+        window.addEventListener('resize', () => { resize(); initParticles(); });
+        
+        window.onload = async function() {
+
+    resize();
+    initParticles();
+    animateCanvas();
+
+    await initHandleSystem();
+
+    if (currentUserHandle) {
+        handleSearch();
+    }
+
+    navigateTo('hero');
+};
+
+        document.getElementById('nav-chat').addEventListener('click', () => {
+            document.getElementById('unreadBadge').classList.add('hidden');
+        });
+
+    </script>
+</body>
+</html>
